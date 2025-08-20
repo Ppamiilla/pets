@@ -1,0 +1,522 @@
+/* Classe para aplicar cursor customizado */
+.custom-cursor {
+    cursor: url(https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgmo1YA8Rlk8qeCcotJa5XoqV-gsOpYnWnVcXdxBRjQoYeTF6XwdwcBhbRraUv8AmptNi19NnDewyFBxUIbAHwjVSvoiJdhlA-qOHAbyhJUot-b5oPjtfg9a8eRgz7wfloroBV9845vXQo/s36/cursor2.png),
+            url(https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgmo1YA8Rlk8qeCcotJa5XoqV-gsOpYnWnVcXdxBRjQoYeTF6XwdwcBhbRraUv8AmptNi19NnDewyFBxUIbAHwjVSvoiJdhlA-qOHAbyhJUot-b5oPjtfg9a8eRgz7wfloroBV9845vXQo/s36/cursor2.png),
+            auto;
+}
+
+
+/* Garantir que o body ocupe toda a altura da tela */
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+
+body {
+    font-family: 'Nunito';
+font-style: italic;
+font-weight: 200 1000;
+font-display: swap;
+src: url(https://fonts.gstatic.com/s/nunito/v31/XRXX3I6Li01BKofIMNaORs71cA.woff2) format('woff2');
+unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+/* Kawaii Core Variables */
+:root {
+    --primary-pink: #ffb3d9;
+    --light-pink: #ffe6f2;
+    --soft-pink: #ffc9e0;
+    --white: #ffffff;
+    --dark-text: #5a5a5a;
+    --light-text: #8a8a8a;
+    --shadow: rgba(255, 179, 217, 0.3);
+    --hover-shadow: rgba(255, 179, 217, 0.5);
+  }
+  
+  /* Basic Reset Settings */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  html, body {
+    height: 100%;
+    margin: 0;
+    font-family: 'Nunito', sans-serif;
+    background: linear-gradient(135deg, var(--light-pink) 0%, var(--white) 100%);
+    color: var(--dark-text);
+  }
+
+  /* Kawaii Navbar */
+.custom-navbar {
+    background: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 4px 20px var(--shadow);
+    border-bottom: 2px solid var(--soft-pink);
+    transition: all 0.3s ease;
+  }
+  
+  .navbar-brand {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    color: var(--primary-pink) !important;
+    font-size: 1.8rem;
+    text-shadow: 2px 2px 4px var(--shadow);
+    transition: all 0.3s ease;
+  }
+  
+  .navbar-brand:hover {
+    transform: scale(1.05);
+    color: var(--soft-pink) !important;
+  }
+  
+  .nav-link {
+    font-weight: 600;
+    color: var(--text-dark) !important;
+    transition: all 0.3s ease;
+    position: relative;
+    margin: 0 10px;
+    border-radius: 20px;
+    padding: 8px 16px !important;
+  }
+  
+  .nav-link:hover {
+    color: var(--primary-pink) !important;
+    background: var(--light-pink);
+    transform: translateY(-2px);
+  }
+  
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 3px;
+    bottom: 0;
+    left: 50%;
+    background: linear-gradient(90deg, var(--primary-pink), var(--soft-pink));
+    transition: all 0.3s ease;
+    border-radius: 2px;
+  }
+  
+  .nav-link:hover::after {
+    width: 80%;
+    left: 10%;
+  }
+  
+  /* Hero Section */
+  .hero-section {
+    margin-top: 80px;
+    position: relative;
+  }
+  
+  .carousel-caption {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+    padding: 30px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px var(--shadow);
+  }
+  
+  .carousel-caption h1 {
+    color: var(--primary-pink);
+    font-weight: 800;
+    text-shadow: 2px 2px 4px var(--shadow);
+    margin-bottom: 20px;
+  }
+  
+  .carousel-caption p {
+    color: var(--text-dark);
+    font-weight: 500;
+    margin-bottom: 25px;
+  }
+  
+  /* Kawaii Buttons */
+  .btn-primary {
+    background: linear-gradient(135deg, var(--primary-pink), var(--soft-pink));
+    border: none;
+    border-radius: 25px;
+    padding: 12px 30px;
+    font-weight: 600;
+    color: white;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 15px var(--shadow);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s;
+  }
+  
+  .btn-primary:hover::before {
+    left: 100%;
+  }
+  
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px var(--hover-shadow);
+    background: linear-gradient(135deg, var(--soft-pink), var(--primary-pink));
+  }
+  
+  /* Sections */
+  .pets-section, .videos-section {
+    padding: 80px 0;
+    position: relative;
+  }
+  
+  .pets-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 100px;
+    background: linear-gradient(180deg, var(--light-pink), transparent);
+    pointer-events: none;
+  }
+  
+  .videos-section {
+    background: linear-gradient(135deg, var(--white) 0%, var(--light-pink) 100%);
+  }
+  
+  /* Section Titles */
+  h2 {
+    color: var(--primary-pink);
+    font-weight: 800;
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 60px;
+    text-shadow: 2px 2px 4px var(--shadow);
+    position: relative;
+  }
+  
+  h2::after {
+    content: '✨';
+    position: absolute;
+    right: -40px;
+    top: 0;
+    font-size: 1.5rem;
+    animation: sparkle 2s ease-in-out infinite;
+  }
+  
+  @keyframes sparkle {
+    0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    50% { transform: scale(1.2) rotate(180deg); opacity: 0.7; }
+  }
+  
+  /* Pet Cards */
+  .pet-card {
+    background: var(--white);
+    border: 3px solid var(--light-pink);
+    border-radius: 25px !important;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    position: relative;
+    box-shadow: 0 8px 25px var(--shadow);
+  }
+  
+  .pet-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, var(--light-pink), transparent);
+    transform: rotate(45deg);
+    transition: all 0.6s ease;
+    opacity: 0;
+  }
+  
+  .pet-card:hover::before {
+    animation: shine 0.6s ease-in-out;
+  }
+  
+  @keyframes shine {
+    0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); opacity: 0; }
+    50% { opacity: 0.3; }
+    100% { transform: translateX(100%) translateY(100%) rotate(45deg); opacity: 0; }
+  }
+  
+  .pet-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 15px 40px var(--hover-shadow);
+    border-color: var(--primary-pink);
+  }
+  
+  .pet-card img {
+    transition: all 0.3s ease;
+    height: 250px;
+    object-fit: cover;
+  }
+  
+  .pet-card:hover img {
+    transform: scale(1.05);
+  }
+  
+  .card-title {
+    color: var(--primary-pink) !important;
+    font-weight: 800;
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+  }
+  
+  .card-text {
+    color: var(--text-dark);
+    font-weight: 500;
+    line-height: 1.6;
+  }
+  
+  .text-warning {
+    color: var(--soft-pink) !important;
+    font-weight: 600;
+  }
+  
+  .text-muted {
+    color: var(--text-light) !important;
+    font-style: italic;
+  }
+  
+  /* Kawaii Modals */
+  .modal-content {
+    border: 3px solid var(--primary-pink);
+    border-radius: 25px !important;
+    background: var(--white);
+    box-shadow: 0 20px 60px var(--shadow);
+    overflow: hidden;
+  }
+  
+  .modal-header {
+    background: linear-gradient(135deg, var(--light-pink), var(--white));
+    border-bottom: 2px solid var(--soft-pink);
+    border-radius: 22px 22px 0 0 !important;
+    padding: 25px 30px;
+  }
+  
+  .modal-title {
+    color: var(--primary-pink);
+    font-weight: 800;
+    font-size: 1.6rem;
+    text-shadow: 1px 1px 2px var(--shadow);
+  }
+  
+  .btn-close {
+    background: var(--soft-pink);
+    border-radius: 50%;
+    opacity: 0.8;
+    transition: all 0.3s ease;
+  }
+  
+  .btn-close:hover {
+    background: var(--primary-pink);
+    transform: scale(1.1);
+    opacity: 1;
+  }
+  
+  .modal-body {
+    padding: 30px;
+    background: var(--white);
+  }
+  
+  /* Carousel in Modals */
+  .carousel-control-prev,
+  .carousel-control-next {
+    background: linear-gradient(135deg, var(--primary-pink), var(--soft-pink));
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    top: 50%;
+    transform: translateY(-50%);
+    transition: all 0.3s ease;
+  }
+  
+  .carousel-control-prev {
+    left: 10px;
+  }
+  
+  .carousel-control-next {
+    right: 10px;
+  }
+  
+  .carousel-control-prev:hover,
+  .carousel-control-next:hover {
+    background: linear-gradient(135deg, var(--soft-pink), var(--primary-pink));
+    transform: translateY(-50%) scale(1.1);
+    box-shadow: 0 5px 15px var(--hover-shadow);
+  }
+  
+  .carousel-control-prev-icon,
+  .carousel-control-next-icon {
+    filter: brightness(0) invert(1);
+  }
+  
+  .carousel-item img {
+    border-radius: 15px;
+    box-shadow: 0 5px 20px var(--shadow);
+  }
+  
+  /* Pet Info */
+  .pet-info {
+    background: var(--light-pink);
+    padding: 25px;
+    border-radius: 15px;
+    margin-top: 20px;
+  }
+  
+  .pet-info p {
+    margin-bottom: 12px;
+    line-height: 1.6;
+  }
+  
+  .pet-info strong {
+    color: var(--primary-pink);
+    font-weight: 700;
+  }
+  
+  /* Video Section */
+  .video-container {
+    background: var(--white);
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px var(--shadow);
+    border: 2px solid var(--light-pink);
+    transition: all 0.3s ease;
+  }
+  
+  .video-container:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px var(--hover-shadow);
+    border-color: var(--primary-pink);
+  }
+  
+  .video-container h5 {
+    color: var(--primary-pink);
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+  
+  .video-container video {
+    border-radius: 15px;
+    box-shadow: 0 5px 20px var(--shadow);
+  }
+  
+  /* Kawaii Animations */
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+  
+  @keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-10px); }
+    60% { transform: translateY(-5px); }
+  }
+  
+  .pet-card:nth-child(odd) {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  .pet-card:nth-child(even) {
+    animation: float 6s ease-in-out infinite reverse;
+  }
+  
+  /* Kawaii Responsiveness */
+  @media (max-width: 768px) {
+    .navbar-brand {
+      font-size: 1.5rem;
+    }
+    
+    h2 {
+      font-size: 2rem;
+    }
+    
+    .carousel-caption {
+      padding: 20px;
+    }
+    
+    .carousel-caption h1 {
+      font-size: 1.8rem;
+    }
+    
+    .pet-card {
+      margin-bottom: 30px;
+    }
+    
+    .modal-dialog {
+      margin: 10px;
+    }
+    
+    .modal-body {
+      padding: 20px;
+    }
+    
+    .pet-info {
+      padding: 20px;
+    }
+    
+    .video-container {
+      padding: 20px;
+      margin-bottom: 30px;
+    }
+  }
+  
+  /* Kawaii Special Effects */
+  .sparkle {
+    position: relative;
+  }
+  
+  .sparkle::before {
+    content: '✨';
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    animation: sparkle 2s ease-in-out infinite;
+    font-size: 1.2rem;
+  }
+  
+  /* Kawaii Scrollbar */
+  ::-webkit-scrollbar {
+    width: 12px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: var(--light-pink);
+    border-radius: 10px;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, var(--primary-pink), var(--soft-pink));
+    border-radius: 10px;
+    border: 2px solid var(--light-pink);
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, var(--soft-pink), var(--primary-pink));
+  }
+  
+  /* Kawaii Loading Effects */
+  .loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid var(--light-pink);
+    border-radius: 50%;
+    border-top-color: var(--primary-pink);
+    animation: spin 1s ease-in-out infinite;
+  }
+  
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+  

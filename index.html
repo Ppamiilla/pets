@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="PT-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patinhas</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+
+<body class="custom-cursor">
+
+    <!-- NavBar -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top custom-navbar">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#"> 🐾 Patinhas</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Início</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#pets">Nossos Pets</a></li>
+                    
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home -->
+    <section id="home" class="hero-section">
+        <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="images.jpg" class="d-block w-100" alt="Pets">
+                    <div class="carousel-caption">
+                        <h1 class="display-4">Nossos Companheiros de Quatro Patas</h1>
+                        <p class="lead">Conheça os adoráveis pets que fazem parte da nossa família</p>
+                        <a href="#pets" class="btn btn-primary btn-lg">Conheça Nossos Pets</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cards - Pets -->
+    <section id="pets" class="pets-section py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">🐾 Nossos Pets </h2>
+            <div class="row g-4">
+                <!-- Pet 1 - Thor -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="card pet-card shadow rounded-4 overflow-hidden">
+                        <img src="b1990c90-c2f7-4426-b6f7-12c69f1289a9.JPG" class="card-img-top" alt="Thor">
+                        <div class="card-body">
+                            <h5 class="card-title text-primary fw-bold">🐕 Thor</h5>
+                            <p class="mb-1 text-warning">
+                                <i class="bi bi-person-fill"></i> Jennifer Vitória
+                            </p>
+                            <p class="card-text">
+                                
+                            </p>
+                            <p class="text-muted small">
+                                🐾 Cachorro * yorkshire * 6 anos
+                            </p>
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#thorModal">
+                                Ver mais detalhes
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Pet 2 - Apollo -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="card pet-card shadow rounded-4 overflow-hidden">
+                        <img src="fa15d605-60fa-46cb-9787-afc7de416a73.JPG" class="card-img-top" alt="Apollo">
+                        <div class="card-body">
+                            <h5 class="card-title text-primary fw-bold">🐱 Apollo</h5>
+                            <p class="mb-1 text-warning">
+                                <i class="bi bi-person-fill"></i> Saulo Teixeira
+                            </p>
+                            <p class="card-text">
+                                
+                            </p>
+                            <p class="text-muted small">
+                                🐾 Gato * Mau Egipício * 2 anos
+                            </p>
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#apolloModal">
+                                Ver mais detalhes
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Pet 3 - Foquinha -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="card pet-card shadow rounded-4 overflow-hidden">
+                        <img src="unnamed.jpg" class="card-img-top" alt="Buddy">
+                        <div class="card-body">
+                            <h5 class="card-title text-primary fw-bold">🐕 Foquinha</h5>
+                            <p class="mb-1 text-warning">
+                                <i class="bi bi-person-fill"></i> Pamela Maria
+                            </p>
+                            <p class="card-text">
+                                Foquinha é uma cadelinha muito alegre, ela adora comer lixo, destruir brinquedos e passear.
+                            </p>
+                            <p class="text-muted small">
+                                🐾 Cachorro * Pinscher * 6 anos
+                            </p>
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#foquinhaModal">
+                                Ver mais detalhes
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Pet 4 Da Carol -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="card pet-card shadow rounded-4 overflow-hidden">
+                        <img src="f4da84f5-e28c-46b7-8b9c-cffe77811bd6.jpg" class="card-img-top" alt="carol">
+                        <div class="card-body">
+                            <h5 class="card-title text-primary fw-bold">Lessy</h5>
+                            <p class="mb-1 text-warning">
+                                <i class="bi bi-person-fill"></i> Caroline Bianca
+                            </p>
+                            <p class="card-text">
+                                
+                            </p>
+                            <p class="text-muted small">
+                                🐾  Lessy * Salsicha * 2 anos
+                            </p>
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#carolModal">
+                                Ver mais detalhes
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+    </section>
+
+    <!-- Modals - Pets -->
+    <!-- Modal Thor -->
+    <div class="modal fade" id="thorModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content rounded-4 shadow">
+                <div class="modal-header">
+                    <h5 class="modal-title">🐕 Sobre o Thor</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="thorCarousel" class="carousel slide mb-4" data-bs-ride="carousel">
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <img src="b1990c90-c2f7-4426-b6f7-12c69f1289a9.JPG" class="d-block w-100 rounded-3" alt="Thor foto ">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pet-info">
+                        <p>Nome: Thor</p>
+                        <p>Dono: Jennifer Vitória </p>
+                        <p>Raça: yorkshire </p>
+                        <p>Idade: 6 anos</p>
+                        <p>Curiosidades: Ele tem o costume de comer com colher; ele usa chupeta; tem seis anos; preguiçoso e dorminhoco; não intrometido; ele morde mas é bipolar; ciumento; carente as vezes; </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Apollo-->
+    <div class="modal fade" id="apolloModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content rounded-4 shadow">
+                <div class="modal-header">
+                    <h5 class="modal-title">🐱 Sobre o Apollo</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="apolloCarousel" class="carousel slide mb-4" data-bs-ride="carousel">
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <img src="fa15d605-60fa-46cb-9787-afc7de416a73.JPG" class="d-block w-100 rounded-3" alt="Apollo foto">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pet-info">
+                        <p>Nome: Apollo</p>
+                        <p>Dono: Saulo Teixeira</p>
+                        <p>Raça: ?????</p>
+                        <p>Idade: 2 anos</p>
+                        <p>Sobre o Apollo: Apollo é mulherengo, saideiro, barraqueiro, carente pra caramba, preguiçoso e mimado</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Foquinha-->
+    <div class="modal fade" id="foquinhaModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content rounded-4 shadow">
+                <div class="modal-header">
+                    <h5 class="modal-title">🐕 Sobre a Foquinha</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="foquinhaCarousel" class="carousel slide mb-4" data-bs-ride="carousel">
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <img src="unnamed.jpg" class="d-block w-100 rounded-3" alt="Foca foto">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pet-info">
+                        <p>Nome: Foquinha </p>
+                        <p>Dona: Pamela Maria </p>
+                        <p>Raça: Pinscher</p>
+                        <p>Idade: 6 anos</p>
+                        <p>Curiosidade: Foquinha sabe sentar, matar rato, abrir portas e é uma ótima protetora</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Carol -->
+    <div class="modal fade" id="carolModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content rounded-4 shadow">
+                <div class="modal-header">
+                    <h5 class="modal-title"> Sobre Lessy</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="carolCarousel" class="carousel slide mb-4" data-bs-ride="carousel">
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <img src="f4da84f5-e28c-46b7-8b9c-cffe77811bd6.jpg" class="d-block w-100 rounded-3" alt=" foto ">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pet-info">
+                        <p>Nome: Lessy</p>
+                        <p>Dona: Caroline Bianca </p>
+                        <p>Raça: Salsicha </p>
+                        <p>Idade: 2 anos</p>
+                        <p>Sobre a Lessy: Lessy é risonha e brincalhona, dorminhoca e barraqueira, mas completamente obediente.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!
+
+    <!-- Scripts Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
