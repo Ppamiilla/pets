@@ -1,0 +1,626 @@
+Trouxe um desafio para testar suas habilidades de programação. Considere o contexto:
+Arrumar quaisquer erros vísiveis e mencionar o que foi arrumado.
+
+Alinhar as imagens no card, deve haver um padrão para que qualquer imagem fique alinhada de maneira completa (Depois me explique o que mudou). Adicione um botão de descrição no card, que irá mostrar uma breve descrição do produto.
+Me mande os códigos completos e atualziados, pronto para serem copiados e colados, assim poderei ver sse você concluiu o desafio.
+Não altere a lógica do site, as informações ou itens que não precisem ser alterados.
+Considere os códigos:
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini E-commerce</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top custom-navbar">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#home">🍓Stramberry Style🍓</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span style='font-size:30px;'>&#127827;</span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Início</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#produtos">Produtos</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid" style="margin-top: 80px;">
+        <div class="row">
+            <!-- Produtos -->
+            <div class="col-lg-8 col-md-7 p-4">
+                <h2 id="produtos">Nossos Produtos</h2>
+                <div class="row" id="listaProdutos">
+                    <!--js-->
+                </div>
+            </div>
+
+            <!-- Carrinho -->
+            <div class="col-lg-4 col-md-5">
+                <div id="carrinho">
+                    <h3>Carrinho de Compras</h3>
+                    <ul class="list-group mb-3" id="itensCarrinho">
+                        <!--js-->
+                    </ul>
+                    <h5>Total: R$ <span id="total">0,00</span></h5>
+                    <button class="btn btn-success w-100 mt-3" onclick="finalizarCompra()">
+                        Finalizar Compra
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer></footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+
+//script.js
+// produtos 
+
+const produtos = [
+    { 
+        id: 1, 
+        nome: "Mary Jane Rosa", 
+        preco: 280.99, 
+        imagem: "img/maryjanerosa.jpg", 
+        descricao: "Mary Jane com salto tamanho médio de cor rosa claro, super confortável."
+    },
+    { 
+        id: 2, 
+        nome: "Colar - Morango", 
+        preco: 39.99, 
+        imagem: "img/colarmorango.jpg",  // Imagem vazia
+        descricao: "Colar de morango longo dourado."
+    },
+    { 
+        id: 3, 
+        nome: "Presilha de Maçã", 
+        preco: 3.99, 
+        imagem: "img/estrela.jpg", 
+        descricao: "Dois pares de presilhas vermelhas com estrela e maçã."
+    },
+    { 
+        id: 4, 
+        nome: "Vestido Vintage Romântico", 
+        preco: 129.99, 
+        imagem: "img/vestido1.jpg", 
+        descricao: "Vestido super elegante e vintage."
+    },
+    { 
+        id: 5, 
+        nome: "", 
+        preco: "", 
+        imagem: "img/vestido2.jpg", 
+        descricao: ""
+    },
+    { 
+        id: 6, 
+        nome: "", 
+        preco: "", 
+        imagem: "", 
+        descricao: ""
+    },
+    { 
+        id: 7, 
+        nome: "", 
+        preco: "", 
+        imagem: "", 
+        descricao: ""
+    },
+    { 
+        id: 8, 
+        nome: "", 
+        preco: "", 
+        imagem: "", 
+        descricao: ""
+    }
+];
+
+// Array do carrinho de compras
+let carrinho = []; 
+
+// Elementos do DOM
+const listaProdutos = document.getElementById("listaProdutos");
+const itensCarrinho = document.getElementById("itensCarrinho");
+const totalEl = document.getElementById("total");
+
+// Função para formatar preço em reais
+function formatarPreco(preco) {
+    return preco.toLocaleString('pt-BR', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+}
+
+// Função para renderizar produtos na página
+function renderizarProdutos() {
+    listaProdutos.innerHTML = ""; // Limpa o conteúdo de listaProdutos
+    
+    produtos.forEach((produto, index) => { 
+        // Criação do HTML para cada produto, agora utilizando a tag <img> para a imagem
+        const produtoHTML = `
+            <div class="col-lg-6 col-md-12 mb-4">
+                <div class="card produto-card" style="animation-delay: ${index * 0.1}s;">
+                    <div class="card-img-top">
+                        <!-- Verifica se a imagem existe, senão usa uma imagem padrão -->
+                        ${produto.imagem ? `<img src="${produto.imagem}" alt="${produto.nome}" class="img-fluid">` : '<img src="img/imagem-padrao.jpg" alt="Imagem não disponível" class="img-fluid">'}
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">${produto.nome}</h5> 
+                        <p class="card-text text-muted">${produto.descricao}</p>
+                        <p class="card-text">
+                            <strong>R$ ${formatarPreco(produto.preco)}</strong>
+                        </p>
+                        <button class="btn btn-primary w-100" onclick="adicionarCarrinho(${produto.id})">
+                            <i class="bi bi-cart-plus me-2"></i>
+                            Adicionar ao Carrinho
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        listaProdutos.innerHTML += produtoHTML; // Adiciona o HTML do produto ao DOM
+    });
+}
+
+// Função para adicionar produto ao carrinho
+function adicionarCarrinho(id) {
+    const produto = produtos.find(p => p.id === id);
+    if (produto) {
+        carrinho.push(produto);
+        renderizarCarrinho();
+        
+        // Feedback visual
+        mostrarNotificacao(`${produto.nome} adicionado ao carrinho!`, 'success');
+    }
+}
+
+// Função para renderizar itens do carrinho
+function renderizarCarrinho() {
+    itensCarrinho.innerHTML = ""; 
+    let total = 0;
+    
+    if (carrinho.length === 0) {
+        itensCarrinho.innerHTML = `
+            <li class="list-group-item text-center text-muted">
+                <i class="bi bi-cart-x me-2"></i>
+                Carrinho vazio
+            </li>
+        `;
+    } else {
+        carrinho.forEach((item, index) => {
+            total += item.preco;
+            const itemHTML = `
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <div>
+                        <span class="me-2">${item.icone}</span>
+                        <strong>${item.nome}</strong>
+                        <br>
+                        <small class="text-muted">R$ ${formatarPreco(item.preco)}</small>
+                    </div>
+                    <button class="btn btn-danger btn-sm" onclick="removerItem(${index})" title="Remover item">
+                        <i class="bi bi-trash"></i>
+                    </button>
+                </li>
+            `;
+            itensCarrinho.innerHTML += itemHTML;
+        });
+    }
+    
+    totalEl.textContent = formatarPreco(total);
+}
+
+// Função para remover item do carrinho
+function removerItem(index) {
+    const itemRemovido = carrinho[index];
+    carrinho.splice(index, 1); 
+    renderizarCarrinho();
+    
+    // Feedback visual
+    mostrarNotificacao(`${itemRemovido.nome} removido do carrinho!`, 'warning');
+}
+
+// Função para finalizar compra
+function finalizarCompra() {
+    if (carrinho.length === 0) {
+        mostrarNotificacao("Seu carrinho está vazio! Adicione alguns produtos antes de finalizar.", 'error');
+        return;
+    }
+   
+    const total = carrinho.reduce((sum, item) => sum + item.preco, 0);
+    const itens = carrinho.length;
+    
+    // Simulação de processamento
+    const botaoFinalizar = document.querySelector('.btn-success');
+    const textoOriginal = botaoFinalizar.innerHTML;
+    
+    botaoFinalizar.innerHTML = '<i class="bi bi-hourglass-split me-2"></i>Processando...';
+    botaoFinalizar.disabled = true;
+    
+    setTimeout(() => {
+        mostrarNotificacao(
+            
+        window.alert( `Compra realizada com sucesso! ${itens} ${itens === 1 ? 'item' : 'itens'}  no valor total de R$ ${formatarPreco(total)}. Obrigado pela preferência!`, 'sucess')
+        );
+        // Limpar carrinho
+        carrinho = [];
+        renderizarCarrinho();
+        
+        // Restaurar botão
+        botaoFinalizar.innerHTML = textoOriginal;
+        botaoFinalizar.disabled = false;
+    }, 2000);
+}
+
+// Função para mostrar notificações
+function mostrarNotificacao(mensagem, tipo) {
+    const notificacao = document.createElement('div');
+    notificacao.classList.add('alert', `alert-${tipo}`);
+    notificacao.textContent = mensagem;
+    document.body.appendChild(notificacao);
+    
+    setTimeout(() => {
+        notificacao.remove();
+    }, 6000);
+}
+
+// Inicializar a renderização dos produtos
+renderizarProdutos();
+
+
+/* style.css */
+/* Reset e configurações básicas */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%); /* Tons de rosa */
+    min-height: 100vh;
+    padding-top: 80px;
+}
+
+/* Navbar personalizada */
+.custom-navbar {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.navbar-brand {
+    font-weight: 800;
+    font-size: 1.5rem;
+    color: #ff6b6b !important; /* Rosa mais vibrante */
+}
+
+.navbar-brand::before {
+    content: " ";
+    margin-right: 8px;
+}
+
+.nav-link {
+    font-weight: 600;
+    color: #333 !important;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.nav-link:hover {
+    color: #ff6b6b !important; /* Rosa mais vibrante */
+    transform: translateY(-2px);
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 50%;
+    background: linear-gradient(90deg, #ff9a9e, #ff6b6b); /* Gradiente rosa */
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* Container principal */
+.container-fluid {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    margin: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+}
+
+/* Seção de produtos */
+h2 {
+    color: #333;
+    font-weight: 700;
+    margin-bottom: 30px;
+    text-align: center;
+    position: relative;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, #ff9a9e, #ff6b6b); /* Gradiente rosa */
+    border-radius: 2px;
+}
+
+/* Cards de produtos */
+.produto-card {
+    border: none;
+    border-radius: 15px;
+    transition: all 0.3s ease;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    background: white;
+}
+
+.produto-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+.produto-card .card-img-top {
+    height: 200px;
+    object-fit: cover;
+    transition: all 0.3s ease;
+    background: linear-gradient(45deg, #ffebee, #f8bbd0); /* Tons de rosa claro */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    color: #ff6b6b; /* Rosa mais vibrante */
+}
+
+.produto-card:hover .card-img-top {
+    transform: scale(1.05);
+}
+
+.card-body {
+    padding: 20px;
+}
+
+.card-title {
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.card-text {
+    color: #666;
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+}
+
+/* Botões */
+.btn-primary {
+    background: linear-gradient(135deg, #ff9a9e 0%, #ff6b6b 100%); /* Gradiente rosa */
+    border: none;
+    border-radius: 25px;
+    padding: 10px 20px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255, 154, 158, 0.4); /* Sombra rosa */
+    background: linear-gradient(135deg, #ff6b6b 0%, #e05252 100%); /* Gradiente rosa mais escuro */
+}
+
+/* Seção do carrinho */
+#carrinho {
+    background: linear-gradient(135deg, #fff0f5 0%, #fce4ec 100%); /* Tons de rosa muito claro */
+    border-radius: 15px;
+    padding: 25px;
+    margin: 20px 0;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    position: sticky;
+    top: 100px;
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+}
+
+#carrinho h3 {
+    color: #333;
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-align: center;
+    position: relative;
+}
+
+#carrinho h3::before {
+    content: "🛒 ";
+    margin-right: 8px;
+}
+
+/* Itens do carrinho */
+.list-group-item {
+    border: none;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    background: white;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+}
+
+.list-group-item:hover {
+    transform: translateX(5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); /* Vermelho para perigo */
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+
+.btn-danger:hover {
+    transform: scale(1.1);
+    box-shadow: 0 5px 15px rgba(239, 68, 68, 0.4);
+}
+
+/* Total */
+h5 {
+    color: #333;
+    font-weight: 700;
+    text-align: center;
+    margin: 20px 0;
+    font-size: 1.3rem;
+}
+
+/* Botão finalizar */
+.btn-success {
+    background: linear-gradient(135deg, #ff6b6b 0%, #e05252 100%); /* Gradiente rosa */
+    border: none;
+    border-radius: 25px;
+    padding: 15px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+}
+
+.btn-success:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(255, 107, 107, 0.4); /* Sombra rosa */
+    background: linear-gradient(135deg, #e05252 0%, #c0392b 100%); /* Gradiente rosa mais escuro */
+}
+
+/* Animações e efeitos */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.produto-card {
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+.produto-card:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.produto-card:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.produto-card:nth-child(4) {
+    animation-delay: 0.3s;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    body {
+        padding-top: 60px;
+    }
+    
+    .container-fluid {
+        margin: 10px;
+        padding: 20px;
+        border-radius: 15px;
+    }
+    
+    #carrinho {
+        position: static;
+        margin-top: 30px;
+        max-height: none;
+    }
+    
+    .produto-card {
+        margin-bottom: 20px;
+    }
+}
+
+/* Scrollbar personalizada */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #fce4ec; /* Rosa claro */
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #ff9a9e 0%, #ff6b6b 100%); /* Gradiente rosa */
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #ff6b6b 0%, #e05252 100%); /* Gradiente rosa mais escuro */
+}
+
+
+body {
+    font-size: 20px;
+  }
+  .navbar-brand::before {
+    content: " ";
+    font-size: 20px;
+}
+
+img{
+    width: 300px;
+    
+}
